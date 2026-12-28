@@ -1310,13 +1310,13 @@ document.addEventListener('DOMContentLoaded', function() {
 // Base airframes. Material, fold and finish tune the chosen airframe.
 const FRAMES=[
  {name:'ヤリ型',role:'高速',tip:'追い風で一気に加速。旋回は早めに。',desc:'追い風で最も速く加速。急旋回で高度を失いやすいので、直線で加速し、手前から曲がろう。',
-  base:[90,40,62,55,66,70],cap:68,accel:39,drain:34,drop:.089,flare:.34,turnCost:.032,thermal:.45,edge:4.1,slip:.83,impact:4.8},
+  base:[90,40,62,55,66,70],cap:68,accel:39,drain:34,drop:.079,flare:.34,turnCost:.027,thermal:.45,edge:4.1,slip:.83,impact:4.8},
  {name:'広翼',role:'滑空',tip:'気流の端でも浮きやすく、横風に弱い。',desc:'ゆっくり滑空し、気流の端でも高度を稼げる。横風に流される前に、風上に寄せておこう。',
-  base:[34,87,33,35,57,92],cap:43,accel:13,drain:25,drop:.064,flare:.215,turnCost:.025,thermal:.525,edge:2.35,slip:1.27,impact:5.2},
+  base:[34,87,33,35,57,92],cap:43,accel:13,drain:25,drop:.061,flare:.215,turnCost:.025,thermal:.525,edge:2.35,slip:1.27,impact:5.2},
  {name:'デルタ',role:'旋回',tip:'切り返しが速く、紙一重で風袋回復が2倍。',desc:'素早く切り返しても高度を保ちやすい。障害物をかすめたときの風袋の回復量が2倍。耐久は低め。',
-  base:[63,58,43,91,49,113],cap:56,accel:27,drain:31,drop:.078,flare:.262,turnCost:.009,thermal:.434,edge:3.9,slip:1.05,impact:4.7},
+  base:[63,58,43,91,49,113],cap:56,accel:27,drain:31,drop:.074,flare:.262,turnCost:.009,thermal:.434,edge:3.9,slip:1.05,impact:4.7},
  {name:'二段翼',role:'安定',tip:'横風と衝撃に強く、加速は控えめ。',desc:'突風でも進路がぶれにくく、接触時の高度低下は約半分。加速に時間がかかるので、追い風は早めに。',
-  base:[49,53,89,46,102,82],cap:48,accel:16,drain:26,drop:.08,flare:.245,turnCost:.019,thermal:.445,edge:4,slip:.31,impact:2.2}
+  base:[49,53,89,46,102,82],cap:48,accel:16,drain:26,drop:.075,flare:.245,turnCost:.019,thermal:.445,edge:4,slip:.31,impact:2.2}
 ];
 function buildProfile(ans) {
  const [q1,q2,q3,q4,q5]=[0,1,2,3,4].map(i=>ans[i]??0);
