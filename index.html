@@ -1790,10 +1790,10 @@ function arrangeSky(){
  ['koi',249,-8,39,6,4.5,1.15,1.8],['balloon',266,15,36,7,3.2,0.95,2.4],
  ['kite',378,-13,30,6,4.5,1.2,1.8],['balloon',417,3,28,7,3.5,0.95,2.5],['koi',449,24,26,6,4.5,1.15,1.8],['kite',454,6,25,6,4,1.2,1.8],
  // Zone 1: City canyon with readable patrolling helicopters & airships.
- ['helicopter',565,24,37,5,6,1.15,1.6],['helicopter',622,-8,34,5,6.5,1.15,1.6],
- ['helicopter',696,-7,31,5,7,1.2,1.6],['airship',723,8,29,6,5,0.95,1.6],['balloon',771,-6,25,7,3.2,0.95,2.4],
- ['helicopter',874,-20,38,5,7,1.2,1.6],
- ['airship',1020,26,30,6,5.5,1.0,1.6],['helicopter',1055,5,28,6,7.5,1.25,1.6],
+ ['helicopter',565,26,37,5,4,1.05,1.4],
+ ['helicopter',696,-7,31,5,4.5,1.05,1.4],['airship',723,8,29,6,4,0.9,1.4],['balloon',771,-6,25,7,2.8,0.9,2.2],
+ ['helicopter',874,-22,38,5,4.5,1.05,1.4],
+ ['airship',1020,28,30,6,4,0.9,1.4],['helicopter',1055,5,28,6,4.5,1.1,1.4],
  // Zone 2: Active storm fronts (downdraft rainclouds, cycling thunderclouds) and swift craft.
  ['raincloud',1106,9,26,8,2,.7,1],['airship',1168,28,47,8,5.5,1.0,1.6],['airship',1201,25,37,7,6,1.05,1.6],
  ['thundercloud',1261,9,43,10,2.2,.75,1],['airship',1287,-17,33,7,5.5,1.0,1.6],
@@ -1812,37 +1812,37 @@ function arrangeSky(){
  ['dragon',2929,0,24,7,7.5,1.15,3],['magic_crystal',2980,-11,18,6,3.5,1.05,2],
  ['craneGift',365,-7,31,3.6],['craneGift',916,-4,37,3.6],['craneGift',1348,-7,28,3.6],['craneGift',2010,-8,29,3.6],['craneGift',2710,1,20,3.6]
  ];
- // Overhead powerlines forcing vertical weaving in the town and twilight city.
- for(const [d,x,y,hw] of [[134,0,26,22],[328,-4,31,23],[640,4,33,21],[982,6,31,21]]){
+ // Overhead powerlines forcing vertical weaving in clear air (town & city exit).
+ for(const [d,x,y,hw] of [[134,0,26,21],[328,-4,31,22],[1082,2,28,22]]){
  obstacles.push({type:'powerline',x,y,z:-d,hw,r:2.0,anchor:x,baseY:y})
  }
 // Streets run along both banks. Rows describe individual footprints and roof elevations.
 const blocks=[
  [544,[-36,18],[-18,32],[1,21],[35,19]],
  [560,[-36,38],[-10,28],[8,46,6],[37,24]],
- [578,[-29,55],[-12,30],[5,31],[35,64]],
+ [578,[-29,55],[-12,15],[5,31],[35,64]],
  [594,[-39,25],[-21,73],[-5,36],[31,52]],
- [613,[-37,39],[-22,54],[-7,19],[12,48,5.2],[32,26]],
+ [613,[-37,39],[-22,54],[-7,19],[32,26]],
  [630,[-31,25],[-13,63],[2,20],[26,42],[41,67]],
  [651,[-37,33],[-23,57],[-8,49,6],[15,54,7],[32,30]],
  [669,[-38,69],[-19,23],[13,35],[31,64]],
  [688,[-33,52],[-19,17],[21,61],[38,45]],
- [708,[-39,27],[-23,55],[-9,42],[14,46],[31,28]],
+ [708,[-39,27],[-23,55],[12,17],[31,28]],
  [727,[-37,68],[-20,16],[24,64],[39,27]],
  [746,[-33,31],[-4,14],[13,46],[32,63]],
  [765,[-34,57],[9,29],[26,17],[40,51]],
  [783,[-40,35],[0,29],[16,63],[32,44]],
  [806,[-37,17],[-3,14],[14,38],[30,49]],
  [848,[-38,26],[6,21],[25,35],[40,61]],
- [867,[-39,65],[-24,38],[5,42],[21,55],[39,24]],
+ [867,[-39,65],[-24,19],[5,42],[21,55],[39,24]],
  [886,[-38,57],[-18,28],[10,22],[28,74]],
  [911,[-32,29],[-13,59,6],[7,51,6],[22,34],[39,61]],
  [931,[-37,54],[-19,43],[11,26],[31,16]],
  [950,[-39,33],[-17,64],[24,47],[39,36]],
- [970,[-32,55],[-14,27],[3,48,5.2],[19,18],[37,63]],
+ [970,[-32,55],[-14,27],[19,18],[37,63]],
  [997,[-36,17],[-19,34],[-1,56,7],[36,26]],
  [1017,[-32,43],[-14,61],[1,24],[39,18]],
- [1038,[-35,29],[-18,46],[0,38],[32,39]],
+ [1038,[-35,29],[-18,46],[0,18],[32,39]],
  [1059,[-28,31],[-8,24],[33,19]],
  [1077,[-39,17],[-16,35],[3,14],[38,12]]
 ];
@@ -2333,9 +2333,9 @@ function bankEdge(o){
  if(gap<=0){o.nearChecked=true;applyDamage(o.land?38:(o.type==='basalt'||o.type==='satellite'?34:28),labels[o.type]+'に接触',0)}
  else if(gap<2.1){o.edgeCandidate=true;if(fly.boostOn)o.boostPass=true}
  } else if (o.type === 'building') {
- const clearance=Math.min(...o.layers.map(([lo,hi,a,b])=>Math.max(Math.abs(dx)-a-1,Math.abs(dz)-b-.72,lo-fly.y-.23,fly.y-hi-.23)));
- if(clearance<=0){o.nearChecked=true;applyDamage(38,'ビルに接触',0)}
- else if(clearance<1.95){o.edgeCandidate=true;if(fly.boostOn)o.boostPass=true}
+ const clearance=Math.min(...o.layers.map(([lo,hi,a,b])=>Math.max(Math.abs(dx)-a-.65,Math.abs(dz)-b-.55,lo-fly.y-.2,fly.y-hi-.2)));
+ if(clearance<=0){o.nearChecked=true;applyDamage(32,'ビルに接触',0)}
+ else if(clearance<2.1){o.edgeCandidate=true;if(fly.boostOn)o.boostPass=true}
         } else {
           if(o.type==="thundercloud"&&o.st!=="strike")continue; const dims={koi:[1.13,.41],airship:[1.09,.54],balloon:[.74,1.04],lantern:[.76,.97],sparrow:[1.08,.52],crow:[1.08,.52],dragon:[1.09,.59],giant_bat:[1.09,.58]}[o.type];
  let contact=dims?Math.hypot(dx/(o.r*dims[0]+1),dy/(o.r*dims[1]+.6))<1:d2<o.r+1;
