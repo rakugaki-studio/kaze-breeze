@@ -1775,74 +1775,74 @@ function buildProfile(ans) {
   // Surveyed current centres, in metres from launch.
 function arrangeSky(){
  const columns=[[195,0],[505,15],[830,-17],[1160,19],[1485,-8],[1820,-23],[2150,17],[2485,-16],[2790,8]];
- const ring=(d,x,y)=>obstacles.push({type:'wind_ring',x,y,z:-d,r:5.4,passed:false});
+ const ring=(d,x,y)=>obstacles.push({type:'wind_ring',x,y,z:-d,r:5.9,passed:false});
  ring(88,6,27);
  columns.forEach(([d,x],index)=>{
- obstacles.push({type:'thermal',x,y:24,z:-d,r:Math.max(4.65,8.75-index*.56),half:28,index});
+ obstacles.push({type:'thermal',x,y:24,z:-d,r:Math.max(5.1,9.2-index*.58),half:28,index});
  const [end,b]=columns[index+1]||[3000,0];
  ring(d+66,[1,19,-4,4,0,-24,5,1,-3][index],[38,37,37,36,36,35,33,30,28][index]);
  if(index<8)ring(d+206,[9,2,17,-8,-22,-8,11,-9][index],[27,29,28,28,27,26,23,20][index])
  });
  // Fixed encounters between the lift columns: [type, d, x, y, r, sway, freq, swayY]
  const encounters=[
- // Zone 0: Brisk coastal traffic with sharper weaves.
- ['kite',83,-3,28,6,6.5,1.55,2.4],['koi',116,14,26,6,8,1.45,2.8],['balloon',151,10,24,7,5,1.1,4.2],
- ['koi',249,-8,39,6,8.5,1.5,3],['balloon',266,15,36,7,5.5,1.15,4.2],['kite',302,12,33,6,7.5,1.6,2.8],
- ['kite',378,-13,30,6,8,1.65,2.6],['balloon',417,3,28,7,6,1.15,4.5],['koi',449,22,26,6,8.5,1.5,3],['kite',454,4,25,6,7.5,1.6,2.6],
- // Zone 1: City canyon with fast patrolling helicopters & airships.
- ['helicopter',565,22,37,5,11,1.5,2.4],['helicopter',622,-8,34,5,12,1.55,2.5],
- ['helicopter',696,-7,31,5,13,1.6,2.4],['airship',723,8,29,6,9,1.15,2.6],['balloon',771,-6,25,7,5.5,1.15,4.2],
- ['helicopter',874,-18,38,5,14,1.65,2.6],['helicopter',946,6,34,5,13,1.6,2.8],
- ['airship',1020,24,30,6,10,1.2,2.5],['helicopter',1055,5,28,6,13.5,1.7,2.6],
+ // Zone 0: Lively coastal traffic with readable weaves.
+ ['kite',83,-3,28,6,3.5,1.15,1.6],['koi',116,15,26,6,4.2,1.1,1.8],['balloon',151,10,24,7,3,0.9,2.4],
+ ['koi',249,-8,39,6,4.5,1.15,1.8],['balloon',266,15,36,7,3.2,0.95,2.4],
+ ['kite',378,-13,30,6,4.5,1.2,1.8],['balloon',417,3,28,7,3.5,0.95,2.5],['koi',449,24,26,6,4.5,1.15,1.8],['kite',454,6,25,6,4,1.2,1.8],
+ // Zone 1: City canyon with readable patrolling helicopters & airships.
+ ['helicopter',565,24,37,5,6,1.15,1.6],['helicopter',622,-8,34,5,6.5,1.15,1.6],
+ ['helicopter',696,-7,31,5,7,1.2,1.6],['airship',723,8,29,6,5,0.95,1.6],['balloon',771,-6,25,7,3.2,0.95,2.4],
+ ['helicopter',874,-20,38,5,7,1.2,1.6],
+ ['airship',1020,26,30,6,5.5,1.0,1.6],['helicopter',1055,5,28,6,7.5,1.25,1.6],
  // Zone 2: Active storm fronts (downdraft rainclouds, cycling thunderclouds) and swift craft.
- ['raincloud',1106,9,26,8.5,3.5,.8,1.5],['airship',1168,26,46,8,10,1.2,2.5],['airship',1201,22,36,7,11,1.25,2.6],
- ['thundercloud',1261,9,43,10.5,4,.85,1.2],['airship',1287,-16,33,7,10.5,1.25,2.6],['thundercloud',1332,16,39,10,4.5,.9,1.2],
- ['raincloud',1396,2,26,9,4,.85,1.5],['thundercloud',1429,-15,42,10,4.5,.9,1.2],['raincloud',1518,12,34,8.5,4.5,.85,1.5],
- ['airship',1556,-12,35,7,11,1.25,2.8],['raincloud',1601,8,32,9,4,.9,1.5],['thundercloud',1626,-6,40,10,4.5,.95,1.2],['airship',1644,-22,40,9,11,1.3,2.8],
+ ['raincloud',1106,9,26,8,2,.7,1],['airship',1168,28,47,8,5.5,1.0,1.6],['airship',1201,25,37,7,6,1.05,1.6],
+ ['thundercloud',1261,9,43,10,2.2,.75,1],['airship',1287,-17,33,7,5.5,1.0,1.6],
+ ['raincloud',1396,2,26,8.2,2,.7,1],['thundercloud',1429,-16,42,9.5,2.5,.75,1],
+ ['airship',1556,-12,35,7,6,1.05,1.8],['raincloud',1601,8,32,8.2,2,.75,1],['thundercloud',1626,-6,40,9.5,2.5,.8,1],['airship',1644,-24,41,9,6,1.05,1.8],
  // Zone 3: Star sea — pulsing cores, sweeping meteors, and starbolt shooters.
- ['pulse',1675,-7,29,10.5],['meteor',1721,-26,26,5.2,13,1.75,7.5],['pulse',1780,-28,24,9.5],['star_fragment',1789,-6,24,6,5.5,1.25,3.2],
- ['meteor',1865,-24,35,5.2,14,1.8,7.5],['star_fragment',1916,12,32,6,6.5,1.3,3.5],['pulse',1971,-22,30,10.5],['orrery',2004,14,31,7,7,1.25,3.5],
- ['meteor',2055,14,28,6,14,1.8,7.5],['pulse',2104,6,23,9.5],['star_fragment',2136,-14,26,6,6.5,1.35,3.5],
- ['meteor',2203,18,34,6,13.5,1.85,7.5],['orrery',2256,-8,32,7,8,1.3,3.8],
- // Zone 4: Final gauntlet — fireball-breathing dragons, crystal-bolt spires, and fast pulses.
- ['magic_crystal',2312,0,25,6,5.5,1.25,3],['dragon',2360,0,25,7,11,1.35,4.8],['pulse',2437,0,19,9.5],
- ['dragon',2524,6,31,7,12,1.4,5.2],['magic_crystal',2582,-14,27,6,6.5,1.3,3.4],['magic_crystal',2630,4,24,6,6.5,1.3,3.2],
- ['dragon',2679,1,23,7,13,1.45,5.2],['pulse',2723,-9,21,9.5],['dragon',2826,12,29,7,13,1.45,5.2],
- ['pulse',2863,-16,28,10.5],['magic_crystal',2897,-10,25,6,7,1.35,3.6],
- ['dragon',2929,0,24,7,13.5,1.5,5.4],['magic_crystal',2972,10,21,6,6.5,1.4,3.4],['magic_crystal',2980,-12,18,6,6,1.4,3.2],
+ ['pulse',1675,-7,29,10],['meteor',1721,-30,26,5,7,1.3,4.5],['pulse',1780,-30,24,9],['star_fragment',1789,-6,23,6,3.2,1.0,2],
+ ['meteor',1865,-28,35,5,7.5,1.35,4.5],['pulse',1971,-23,30,10],['orrery',2004,14,31,7,4,1.0,2.2],
+ ['meteor',2055,15,28,6,7.5,1.35,4.5],['pulse',2104,6,23,9],['star_fragment',2136,-14,26,6,3.5,1.05,2.2],
+ ['meteor',2203,20,34,6,7.5,1.4,4.5],['orrery',2256,-9,32,7,4.5,1.05,2.2],
+ // Zone 4: Final gauntlet — fireball-breathing dragons, crystal-bolt spires, and pulses.
+ ['magic_crystal',2312,0,25,6,3.2,1.0,2],['dragon',2360,0,24,7,6,1.05,2.8],['pulse',2437,0,18,9],
+ ['dragon',2524,6,31,7,6.5,1.1,2.8],['magic_crystal',2630,2,24,6,3.8,1.05,2],
+ ['dragon',2679,1,23,7,7,1.1,2.8],['pulse',2723,-9,20,9],
+ ['pulse',2863,-16,28,10],['magic_crystal',2897,-10,25,6,4,1.05,2.2],
+ ['dragon',2929,0,24,7,7.5,1.15,3],['magic_crystal',2980,-11,18,6,3.5,1.05,2],
  ['craneGift',365,-7,31,3.6],['craneGift',916,-4,37,3.6],['craneGift',1348,-7,28,3.6],['craneGift',2010,-8,29,3.6],['craneGift',2710,1,20,3.6]
  ];
  // Overhead powerlines forcing vertical weaving in the town and twilight city.
- for(const [d,x,y,hw] of [[134,0,26,26],[328,-4,31,28],[640,4,33,25],[795,-2,26,26],[982,6,31,25]]){
- obstacles.push({type:'powerline',x,y,z:-d,hw,r:2.2,anchor:x,baseY:y})
+ for(const [d,x,y,hw] of [[134,0,26,22],[328,-4,31,23],[640,4,33,21],[982,6,31,21]]){
+ obstacles.push({type:'powerline',x,y,z:-d,hw,r:2.0,anchor:x,baseY:y})
  }
 // Streets run along both banks. Rows describe individual footprints and roof elevations.
 const blocks=[
  [544,[-36,18],[-18,32],[1,21],[35,19]],
  [560,[-36,38],[-10,28],[8,46,6],[37,24]],
- [578,[-29,55],[-12,34],[5,31],[35,64]],
+ [578,[-29,55],[-12,30],[5,31],[35,64]],
  [594,[-39,25],[-21,73],[-5,36],[31,52]],
- [613,[-37,39],[-22,54],[-7,19],[12,52,5.5],[32,26]],
+ [613,[-37,39],[-22,54],[-7,19],[12,48,5.2],[32,26]],
  [630,[-31,25],[-13,63],[2,20],[26,42],[41,67]],
  [651,[-37,33],[-23,57],[-8,49,6],[15,54,7],[32,30]],
- [669,[-38,69],[-19,23],[-2,56,5.5],[13,35],[31,64]],
+ [669,[-38,69],[-19,23],[13,35],[31,64]],
  [688,[-33,52],[-19,17],[21,61],[38,45]],
- [708,[-39,27],[-23,55],[-9,44],[14,48],[31,28]],
+ [708,[-39,27],[-23,55],[-9,42],[14,46],[31,28]],
  [727,[-37,68],[-20,16],[24,64],[39,27]],
  [746,[-33,31],[-4,14],[13,46],[32,63]],
- [765,[-34,57],[-14,54,5.5],[9,29],[26,17],[40,51]],
+ [765,[-34,57],[9,29],[26,17],[40,51]],
  [783,[-40,35],[0,29],[16,63],[32,44]],
  [806,[-37,17],[-3,14],[14,38],[30,49]],
  [848,[-38,26],[6,21],[25,35],[40,61]],
- [867,[-39,65],[-24,46],[5,42],[21,55],[39,24]],
+ [867,[-39,65],[-24,38],[5,42],[21,55],[39,24]],
  [886,[-38,57],[-18,28],[10,22],[28,74]],
  [911,[-32,29],[-13,59,6],[7,51,6],[22,34],[39,61]],
- [931,[-37,54],[-19,43],[-4,54,5.2],[11,26],[31,16]],
+ [931,[-37,54],[-19,43],[11,26],[31,16]],
  [950,[-39,33],[-17,64],[24,47],[39,36]],
- [970,[-32,55],[-14,27],[3,55,5.5],[19,18],[37,63]],
+ [970,[-32,55],[-14,27],[3,48,5.2],[19,18],[37,63]],
  [997,[-36,17],[-19,34],[-1,56,7],[36,26]],
  [1017,[-32,43],[-14,61],[1,24],[39,18]],
- [1038,[-35,29],[-18,46],[0,44],[32,39]],
+ [1038,[-35,29],[-18,46],[0,38],[32,39]],
  [1059,[-28,31],[-8,24],[33,19]],
  [1077,[-39,17],[-16,35],[3,14],[38,12]]
 ];
@@ -1855,14 +1855,13 @@ for(const [d,...row] of blocks)for(const [x,bh,bw=5.1] of row){
 }
 // Each trailing bird responds to the earlier heading of the flock.
 for(const [type,d,x,y,count,turn,spread,r] of [
- ['sparrow',147,-19,22,9,1,3.15,1.3],['crow',286,4,35,7,1,3.8,1.82],['crow',344,12,33,7,-1,4.1,1.92],
- ['sparrow',435,-14,14,8,-1,3.2,1.24],['crow',595,1,46,7,1,4,1.65],
- ['sparrow',738,-7,22,9,1,2.86,1.18],['crow',828,7,40,9,-1,4.3,1.68],
- ['crow',1110,28,25,7,1,4,1.65],['sparrow',1297,14,18,9,-1,3.2,1.36],
- ['crow',1436,6,25,9,1,3.95,1.62],['crow',1576,-20,40,7,1,4.2,1.86],
- ['giant_bat',2316,22,25,6,-1,4.4,2.36],['giant_bat',2470,12,24,6,1,4.3,2.32],
- ['giant_bat',2632,-22,23,6,1,4.4,2.28],['giant_bat',2747,-5,21,6,-1,4.45,2.3],
- ['giant_bat',2885,8,25,6,1,4.35,2.32]
+ ['sparrow',147,-19,22,9,1,3.15,1.3],['crow',344,12,33,7,-1,4.1,1.92],
+ ['sparrow',435,-14,13,8,-1,3.2,1.24],['crow',595,1,49,7,1,4,1.65],
+ ['sparrow',738,-7,21,9,1,2.86,1.18],['crow',828,7,42,9,-1,4.3,1.68],
+ ['crow',1110,30,25,7,1,4,1.65],['sparrow',1297,15,16,9,-1,3.2,1.36],
+ ['crow',1436,6,25,9,1,3.95,1.62],['crow',1576,-22,42,7,1,4.2,1.86],
+ ['giant_bat',2316,24,25,5,-1,4.5,2.36],['giant_bat',2632,-25,23,5,1,4.45,2.28],
+ ['giant_bat',2747,-5,20,5,-1,4.55,2.3],['giant_bat',2885,9,25,5,1,4.45,2.32]
 ]){
  const group={};
  // Read the skyline ahead as a flock crosses the canal.
@@ -1878,8 +1877,8 @@ for(const [type,d,x,y,count,turn,spread,r] of [
 }
 // Upper and lower traffic, kept clear of the lift columns.
 encounters.push(
- ['koi',110,-22,12,4.7,6,1.45,2.4],['koi',113,-10,16,4.8,6.5,1.5,2.4],['koi',119,3,11,4,6,1.4,2.4],
- ['balloon',246,-23,19,7,5,1.15,4.2],['balloon',278,28,46,7.2,5.5,1.15,4.2],['balloon',403,23,16,6,6,1.2,4],
+ ['koi',110,-22,12,4.7,3.5,1.1,1.6],['koi',113,-10,16,4.8,3.8,1.15,1.6],['koi',119,3,11,4,3.5,1.1,1.6],
+ ['balloon',246,-23,19,7,3,0.95,2.4],['balloon',278,29,48,7.2,3.2,0.95,2.4],['balloon',403,23,16,6,3.5,1.0,2.4],
 );
 // Each shelf is placed at the height of its grass or stone terrace.
 const addLand=(type,d,x,y,r,n=0)=>{
@@ -1898,16 +1897,16 @@ for(const [d,x,y,r,wind] of [
 ])addLand(wind?'windmill':'skyland',d,x,y,r);
 // Companion balloons drift together along the weather front.
 for(const [d,x,y,dir] of [[1131,-11,13,-1],[1230,17,28,1],[1327,19,43,1],[1413,-22,37,-1],[1528,26,26,1],[1610,-24,15,-1]]){
- for(let j=0;j<3;j++)encounters.push(['balloon',d+j*6,x+dir*j*7.5,y+(j===1?7:-j*2.1),j===0?5.15:3.95,5.5,1.2,4.2])
+ for(let j=0;j<3;j++)encounters.push(['balloon',d+j*6,x+dir*j*7.5,y+(j===1?7:-j*2.1),j===0?5.15:3.95,3.2,0.95,2.4])
 }
-// A swept belt is split around a tighter moving opening. Orbit phases are shared by its members.
+// A swept belt is split around a moving opening. Orbit phases are shared by its members.
 for(const [d,x,y,slope,dir] of [
  [1698,-23,23,.48,1],[1758,-21,20,-.39,-1],[1843,-24,34,.35,-1],
  [1902,-26,33,-.46,1],[1954,-13,29,.41,-1],[2011,-9,26,-.45,1],
  [2070,6,21,.52,-1],[2120,18,17,-.42,1],[2182,15,32,.43,1],[2238,3,29,-.51,-1]
 ]){
  for(let side of [-1,1])for(let j=0;j<7;j++){
- const u=side*(8.9+9.4*j),cx=x+u;
+ const u=side*(9.9+9.6*j),cx=x+u;
  if(Math.abs(cx)>47)break;
  const phase=j*1.37+side+d*.23;
  const cy=clamp(y+slope*u+Math.sin(phase)*2.8,6,52);
@@ -1947,14 +1946,14 @@ for(const [d,x,y,side] of [[2283,-4,25,-1],[2323,23,15,1],[2365,-9,31,-1],[2400,
  const o={type,x,y,z:-d,r,anchor:x,baseY:y,sway,freq,swayY};
  if(type==='thundercloud'){o.st='idle';o.struckAt=-9}
  if(type==='dragon'||type==='star_fragment'||type==='orrery'||type==='magic_crystal'){
- o.cooldown=.45+(d%11)*.08;o.telegraph=0;
+ o.cooldown=.85+(d%9)*.08;o.telegraph=0;
  }
  obstacles.push(o)
  }
  obstacles.sort((a,b)=>b.z-a.z)
 }
-const jets=[[410,1],[585,-1],[955,1],[1320,-1],[1540,1],[1660,1],[1945,-1],[2320,1],[2685,-1],[2890,1]];
- function jet(d){for(const [at,side] of jets){if(d>=at&&d<at+88)return side*(6.2+at/560)*Math.sin(Math.PI*(d-at)/88)}return 0}
+const jets=[[585,-1],[955,1],[1320,-1],[1660,1],[1945,-1],[2320,1],[2685,-1],[2890,1]];
+ function jet(d){for(const [at,side] of jets){if(d>=at&&d<at+86)return side*(5.4+at/650)*Math.sin(Math.PI*(d-at)/86)}return 0}
  function ride(dt,st){
  const speed=fly.speed;
  // Sink per metre of travel. A flare reduces the loss but never creates lift.
@@ -1993,21 +1992,21 @@ const jets=[[410,1],[585,-1],[955,1],[1320,-1],[1540,1],[1660,1],[1945,-1],[2320
 }
 
 function moveScenery(o,t){
- if(o.type==='windmill')o.angle=t*(1.75+.25*Math.cos(o.z))+o.z;
+ if(o.type==='windmill')o.angle=t*(1.35+.18*Math.cos(o.z))+o.z;
  if(o.type==='satellite'){
- o.angle=o.dir*t*1.05+o.z;
- o.x=o.anchor+4.8*Math.sin(t*1.1+o.z);
- o.y=o.baseY+5.6*Math.cos(t*.95+o.z);
+ o.angle=o.dir*t*.72+o.z;
+ o.x=o.anchor+2.8*Math.sin(t*.82+o.z);
+ o.y=o.baseY+4.0*Math.cos(t*.72+o.z);
  }
  if(o.type==='basalt'){
- const f=t*1.48+o.belt*.087;
- o.x=o.anchor+o.dir*(5.2*Math.sin(f)+1.1*Math.sin(f+o.phase));
- o.y=o.baseY+5.0*Math.cos(f)+1.3*Math.cos(t*1.4+o.phase);
- o.angle=t*.88+o.phase
+ const f=t*1.12+o.belt*.087;
+ o.x=o.anchor+o.dir*(3.4*Math.sin(f)+.72*Math.sin(f+o.phase));
+ o.y=o.baseY+3.6*Math.cos(f)+.95*Math.cos(t*1.15+o.phase);
+ o.angle=t*.65+o.phase
  }
  if(o.type==='silk'){
- o.x=o.anchor+4.6*o.dir*Math.sin(t*1.1+o.phase*.33);
- o.y=o.baseY+4.5*Math.sin(t*1.2+o.phase*.5)+.85*Math.sin(t*1.9+o.phase)
+ o.x=o.anchor+3.2*o.dir*Math.sin(t*.85+o.phase*.33);
+ o.y=o.baseY+3.4*Math.sin(t*.92+o.phase*.5)+.55*Math.sin(t*1.5+o.phase)
  }
 }
 // Signed clearance to the terrace, moving machinery, wings, and each roof tier, in metres.
@@ -2064,16 +2063,16 @@ function bankEdge(o){
     if (fly.invuln > 0) return;
  fly.edge=fly.edgeFlash=0;fly.chain=0;
  fly.hp = Math.max(0, fly.hp - amt);
- fly.y=Math.max(1,fly.y-currentProfile.stats.impact*1.35);
- fly.speed=Math.max(14,fly.speed*.72);
- fly.wind=Math.max(0,fly.wind-24);
+ fly.y=Math.max(1,fly.y-currentProfile.stats.impact);
+ fly.speed=Math.max(15,fly.speed*.85);
+ fly.wind=Math.max(0,fly.wind-16);
     fly.hits++;
-    fly.invuln = 0.72;
-    fly.shake = 1.15;
-    if(pushY<0)fly.y=Math.max(1,fly.y+pushY*.55);
+    fly.invuln = 1.05;
+    fly.shake = 0.95;
+    if(pushY<0)fly.y=Math.max(1,fly.y+pushY*.45);
     flightEvents.push({ d: fly.dist, a: fly.y, type: 'hit' });
     sound.playHit();
-    spawnBurst(fly.x, fly.y, fly.z, 0xc84b31, 18);
+    spawnBurst(fly.x, fly.y, fly.z, 0xc84b31, 15);
     showFloatNotice(msg, false);
   }
 
@@ -2199,75 +2198,75 @@ function bankEdge(o){
       if (o.z > fly.z + (o.type==='thermal'?32:24)) { obstacles.splice(i, 1); continue; }
       if(o.span)moveScenery(o,fly.time);
  
- if(o.type==='pulse')o.charge=clamp((Math.sin(fly.time*4.0+o.z)+.42)*1.65,0,1);
+ if(o.type==='pulse')o.charge=clamp((Math.sin(fly.time*3.2+o.z)+.38)*1.55,0,1);
  if(o.group){
- const h=fly.time-o.lag,a=h*1.28+o.lead*.17,b=o.type==='giant_bat';
+ const h=fly.time-o.lag,a=h*1.05+o.lead*.17,b=o.type==='giant_bat';
  o.z=-o.depthAt-clamp((o.lead-fly.dist)*.18,-8,50);
- o.x=o.anchor+o.turn*(Math.sin(a)*6.8+Math.sin(2.2*a)*1.4)+.65*Math.cos(h*2.9+o.phase);
- o.y=o.baseY+(b?3.8:2.3)*Math.sin(h*1.85+o.lead)+.65*Math.cos(h*3.1+o.phase);
+ o.x=o.anchor+o.turn*(Math.sin(a)*4.8+Math.sin(2.2*a)*.95)+.55*Math.cos(h*2.5+o.phase);
+ o.y=o.baseY+(b?2.6:1.65)*Math.sin(h*1.55+o.lead)+.52*Math.cos(h*2.8+o.phase);
  for(const [rx,rd,w,top] of o.roofs){
  const d=Math.max(0,Math.abs(o.x-rx)-w-o.r-.4,Math.abs(-o.z-rd)-8);
  if(d>=11)continue;
  const mix=1-d/11;
  o.y=Math.max(o.y,o.baseY-2+(top+o.r+3-o.baseY)*mix*mix*(3-2*mix))
  }
- o.heading=o.turn*(.58*Math.cos(a)+.28*Math.cos(2.2*a));
- o.bank=-.32*o.turn*Math.sin(a);
+ o.heading=o.turn*(.53*Math.cos(a)+.26*Math.cos(2.2*a));
+ o.bank=-.26*o.turn*Math.sin(a);
  }
  if(o.sway){
- const freq=o.freq||(o.type==='helicopter'?1.5:1.35);
+ const freq=o.freq||(o.type==='helicopter'?1.15:1.1);
  const phase=fly.time*freq+o.z*.034;
  o.x=clamp(o.anchor+o.sway*Math.sin(phase),-44,44);
- o.y=clamp(o.baseY+(o.swayY||(o.type==='meteor'?7.5:2.4))*Math.cos(phase),6,56);
+ o.y=clamp(o.baseY+(o.swayY||(o.type==='meteor'?4.5:1.6))*Math.cos(phase),6,56);
  }
  if (o.vx) o.x += o.vx * dt;
       if (o.vy) o.y += o.vy * dt;
       if (o.x > 46 || o.x < -46) o.vx = -(o.vx || 0);
 
-      // 雷雲サイクル（距離＋周期で警告→落雷を繰り返す）
+      // 雷雲サイクル（読みやすい周期で警告→落雷を繰り返す）
       if (o.type === 'thundercloud') {
         const d=fly.z-o.z,prevSt=o.st;
-        if(d>-6&&d<115){
-          const cyc=(fly.time+Math.abs(o.z)*.07)%2.2;
-          o.st=(d<20&&cyc>=.55)?'strike':cyc>=1.42?'strike':cyc>=.68?'warn':'idle';
-          if(o.st==='strike'&&prevSt!=='strike'&&d<95&&fly.time-o.struckAt>.9){o.struckAt=fly.time;sound.playShot('lightning')}
+        if(d>-6&&d<110){
+          const cyc=(fly.time+Math.abs(o.z)*.07)%2.8;
+          o.st=cyc>=2.1?'strike':cyc>=1.0?'warn':'idle';
+          if(o.st==='strike'&&prevSt!=='strike'&&d<95&&fly.time-o.struckAt>1.2){o.struckAt=fly.time;sound.playShot('lightning')}
         }else o.st='idle';
       }
       // 竜の火球・星屑弾・水晶弾のチャージ＆発射
       if (o.cooldown !== undefined) {
         const ahead = fly.z - o.z;
-        if (ahead > 42 && ahead < 215) {
+        if (ahead > 52 && ahead < 200) {
           o.cooldown -= dt;
-          o.telegraph = clamp((0.68 - o.cooldown) / 0.68, 0, 1);
+          o.telegraph = clamp((0.85 - o.cooldown) / 0.85, 0, 1);
           if (o.cooldown <= 0) {
             o.telegraph = 0;
             const kind = o.type === 'dragon' ? 'fireball' : o.type === 'magic_crystal' ? 'crystalbolt' : 'starbolt';
-            const spd = kind === 'fireball' ? 34 : kind === 'starbolt' ? (o.type === 'orrery' ? 28 : 33) : 31;
-            const dmg = kind === 'fireball' ? 34 : 28;
-            const prR = kind === 'fireball' ? 2.3 : 1.65;
+            const spd = kind === 'fireball' ? 24 : kind === 'starbolt' ? 22 : 23;
+            const dmg = kind === 'fireball' ? 24 : 20;
+            const prR = kind === 'fireball' ? 1.9 : 1.4;
             const col = kind === 'fireball' ? 0xff5a1f : kind === 'crystalbolt' ? 0x2dd4bf : 0xa78bfa;
             const core = kind === 'fireball' ? 0xfff3a8 : kind === 'crystalbolt' ? 0xecfeff : 0xfef08a;
             const originZ = o.type === 'dragon' ? o.z + o.r * 0.6 : o.z;
-            const tLead = clamp(ahead / (spd + fly.speed), 0.15, 1.15);
-            const tx = clamp(fly.x - Math.sin(fly.yaw) * fly.speed * tLead * 0.32, -40, 40);
-            const ty = clamp(fly.y + fly.vy * tLead * 0.28, 4, 54);
-            const dx = tx - o.x, dy = ty - o.y, dzP = (fly.z - fly.speed * tLead * 0.15) - originZ;
+            const tLead = clamp(ahead / (spd + fly.speed), 0.1, 0.8);
+            const tx = clamp(fly.x - Math.sin(fly.yaw) * fly.speed * tLead * 0.1, -40, 40);
+            const ty = clamp(fly.y + fly.vy * tLead * 0.1, 4, 54);
+            const dx = tx - o.x, dy = ty - o.y, dzP = fly.z - originZ;
             const baseYaw = Math.atan2(dx, dzP);
             const horiz = Math.max(1, Math.hypot(dx, dzP));
             const basePit = Math.atan2(dy, horiz);
-            const angles = o.type === 'orrery' ? [-0.15, 0, 0.15] : o.type === 'magic_crystal' ? [-0.1, 0.1] : [0];
+            const angles = o.type === 'orrery' ? [-0.22, 0, 0.22] : [0];
             angles.forEach(ang => {
               const yawP = baseYaw + ang;
               const cp = Math.cos(basePit);
               projectiles.push({
                 kind, x: o.x, y: o.y, z: originZ,
                 vx: Math.sin(yawP) * cp * spd, vy: Math.sin(basePit) * spd, vz: Math.cos(yawP) * cp * spd,
-                r: prR, dmg, col, core, life: 4.8, trail: [], label: labels[kind]
+                r: prR, dmg, col, core, life: 4.5, trail: [], label: labels[kind]
               });
             });
             sound.playShot(kind);
             spawnBurst(o.x, o.y, originZ, col, 8);
-            o.cooldown = o.type === 'dragon' ? 1.85 : o.type === 'orrery' ? 2.35 : o.type === 'magic_crystal' ? 2.15 : 1.95;
+            o.cooldown = o.type === 'dragon' ? 2.9 : o.type === 'orrery' ? 3.4 : o.type === 'magic_crystal' ? 3.2 : 3.0;
           }
         } else {
           o.telegraph = Math.max(0, (o.telegraph || 0) - dt * 2.5);
@@ -2276,14 +2275,14 @@ function bankEdge(o){
 
       const dz = o.z - fly.z;
  
- const spanZ=o.span?o.span:o.type==='building'?o.depth+.72:o.type==='powerline'?2.6:o.group?1.2+o.r*.44:3.4;
+ const spanZ=o.span?o.span:o.type==='building'?o.depth+.72:o.type==='powerline'?2.2:o.group?1.2+o.r*.44:3.4;
  if(o.edgeCandidate&&!o.nearChecked&&dz>=spanZ){
  if(!o.group||!o.group.done){bankEdge(o);if(o.group)o.group.done=true}
  else o.nearChecked=true
  }
  if(o.type==='craneGift'){
  if(!o.passed&&Math.abs(dz)<3.4&&Math.hypot(fly.x-o.x,fly.y-o.y)<o.r+1){
- o.passed=true;fly.bonus+=250;fly.gifts++;let heal=Math.min(fly.maxHp-fly.hp,10);fly.hp+=heal;
+ o.passed=true;fly.bonus+=250;fly.gifts++;let heal=Math.min(fly.maxHp-fly.hp,15);fly.hp+=heal;
  sound.playRing();showFloatNotice('金の折り鶴　+250 pt'+(heal?'　耐久 +'+heal:''),false)
  }
  continue
@@ -2303,7 +2302,7 @@ function bankEdge(o){
         const dx = fly.x - o.x, dy = fly.y - o.y;
         const d2 = Math.hypot(dx, dy);
         if (o.type === 'wind_ring') {
-          if (!o.passed && d2 < o.r + .5) {
+          if (!o.passed && d2 < o.r + .6) {
             o.passed = true; fly.rings++;fly.chain++;fly.chainBest=Math.max(fly.chainBest,fly.chain);
  fly.bonus+=100*Math.min(5,fly.chain);
             fly.wind = Math.min(fly.maxWind, fly.wind + 30);
@@ -2313,36 +2312,36 @@ function bankEdge(o){
             showFloatNotice((fly.chain>1?fly.chain+' 連続！ ':'金の輪　')+'+'+100*Math.min(5,fly.chain)+' pt　追い風 +30', true);
           }
         } else if(o.type==='thermal'){continue;} else if (o.type === 'raincloud') {
-          if (d2 < o.r + 1.0) {
+          if (d2 < o.r) {
             fly.downdraft = 0.25;
-            fly.wetness = Math.min(100, fly.wetness + 260 * dt);
-            fly.y = Math.max(1.2, fly.y - 9.5 * dt);
+            fly.wetness = Math.min(100, fly.wetness + 200 * dt);
+            fly.y = Math.max(1.2, fly.y - 5.0 * dt);
           }
         } else if (o.type === 'thundercloud' && o.st === 'strike') {
-          if (Math.abs(dx) < 6.8 && fly.y < o.y + 4) applyDamage(36, '落雷直撃！', -7);
+          if (Math.abs(dx) < 5.8 && fly.y < o.y + 4) applyDamage(28, '落雷直撃！', -4);
         } else if (o.type === 'powerline') {
           const uWire = clamp((fly.x - (o.x - o.hw)) / (2 * o.hw), 0, 1);
           const dyWire = fly.y - (o.y - Math.sin(uWire * Math.PI) * 1.15);
-          if (Math.abs(dx) < o.hw && Math.abs(dyWire) < 1.85) {
+          if (Math.abs(dx) < o.hw && Math.abs(dyWire) < 1.55) {
             o.nearChecked = true;
-            applyDamage(32, '送電線接触！', -2);
-          } else if (!o.nearChecked && Math.abs(dx) < o.hw && Math.abs(dyWire) < 4.2) {
+            applyDamage(22, '送電線接触！', -1.5);
+          } else if (!o.nearChecked && Math.abs(dx) < o.hw && Math.abs(dyWire) < 4.0) {
             o.edgeCandidate = true; if (fly.boostOn) o.boostPass = true;
           }
         } else if(o.span){
  const gap=sceneGap(o,dx,dy,dz);
- if(gap<=0){o.nearChecked=true;applyDamage(o.land?52:(o.type==='basalt'||o.type==='satellite'?46:38),labels[o.type]+'に接触',0)}
+ if(gap<=0){o.nearChecked=true;applyDamage(o.land?38:(o.type==='basalt'||o.type==='satellite'?34:28),labels[o.type]+'に接触',0)}
  else if(gap<2.1){o.edgeCandidate=true;if(fly.boostOn)o.boostPass=true}
  } else if (o.type === 'building') {
  const clearance=Math.min(...o.layers.map(([lo,hi,a,b])=>Math.max(Math.abs(dx)-a-1,Math.abs(dz)-b-.72,lo-fly.y-.23,fly.y-hi-.23)));
- if(clearance<=0){o.nearChecked=true;applyDamage(52,'ビルに接触',0)}
+ if(clearance<=0){o.nearChecked=true;applyDamage(38,'ビルに接触',0)}
  else if(clearance<1.95){o.edgeCandidate=true;if(fly.boostOn)o.boostPass=true}
         } else {
           if(o.type==="thundercloud"&&o.st!=="strike")continue; const dims={koi:[1.13,.41],airship:[1.09,.54],balloon:[.74,1.04],lantern:[.76,.97],sparrow:[1.08,.52],crow:[1.08,.52],dragon:[1.09,.59],giant_bat:[1.09,.58]}[o.type];
  let contact=dims?Math.hypot(dx/(o.r*dims[0]+1),dy/(o.r*dims[1]+.6))<1:d2<o.r+1;
  if(o.type==='kite')contact=Math.abs(dx)/.78+Math.abs(dy)<o.r+1.1;
  if(o.type==='pulse')contact=d2<o.r*(.31+.69*o.charge)+1;
- if(contact){o.nearChecked=true;if(o.group)o.group.done=true} if(contact) applyDamage(o.type === 'dragon' || o.type === 'meteor' ? 46 : 38, (labels[o.type]||'障害物')+'に接触', 0);
+ if(contact){o.nearChecked=true;if(o.group)o.group.done=true} if(contact) applyDamage(o.type === 'dragon' || o.type === 'meteor' ? 34 : 28, (labels[o.type]||'障害物')+'に接触', 0);
           else if (!o.nearChecked && d2<(o.type==='pulse'?o.r*(.31+.69*o.charge):o.r)+3.3 && (!dims||Math.hypot(dx/(o.r*dims[0]+3.3),dy/(o.r*dims[1]+2.8))<1)) {
             o.edgeCandidate=true;if(fly.boostOn)o.boostPass=true;
           }
@@ -2362,12 +2361,12 @@ function bankEdge(o){
         const distP = -dz;
         if (!warnHit || distP < warnHit.d) warnHit = { d: distP, type: p.kind };
       }
-      if (d3 < p.r + 0.9) {
+      if (d3 < p.r + 0.5) {
         projectiles.splice(i, 1);
         spawnBurst(p.x, p.y, p.z, p.col, 12);
-        applyDamage(p.dmg || 28, (p.label || '魔弾') + '被弾！', p.kind === 'fireball' ? -3 : 0);
+        applyDamage(p.dmg || 20, (p.label || '魔弾') + '被弾！', p.kind === 'fireball' ? -2 : 0);
         continue;
-      } else if (!p.nearChecked && d3 < p.r + 3.5) {
+      } else if (!p.nearChecked && d3 < p.r + 3.8) {
         p.edgeCandidate = true; if (fly.boostOn) p.boostPass = true;
       }
       if (p.edgeCandidate && !p.nearChecked && dz > 1.4) bankEdge(p);
@@ -2424,8 +2423,8 @@ function bankEdge(o){
     } else wb.classList.remove('show');
 
     document.getElementById('speedline-layer').style.opacity = clamp((fly.speed - 28) / 22 + (fly.boostOn ? 0.35 : 0), 0, 0.85).toFixed(2);
-    document.getElementById('vignette').style.boxShadow = fly.invuln > 0.35
-      ? 'inset 0 0 95px rgba(200,75,49,0.58)'
+    document.getElementById('vignette').style.boxShadow = fly.invuln > 0.65
+      ? 'inset 0 0 90px rgba(200,75,49,0.5)'
       : (fly.boostOn ? 'inset 0 0 68px rgba(230,195,107,0.32)' : 'none');
 
     sound.setWind(clamp((fly.speed - 14) / 36, 0, 1), fly.boostOn);
